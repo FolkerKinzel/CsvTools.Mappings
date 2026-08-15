@@ -60,21 +60,24 @@ public class CsvConverterTests
     }
 
     [TestMethod]
-    [ExpectedException(typeof(ArgumentNullException))]
+    //[ExpectedException(typeof(ArgumentNullException))]
     public void OpenReadTest3()
     {
         using var stringReader = new StringReader("a,b,c");
-        using CsvReader<string> reader2 
-            = CsvConverter.OpenRead<string>(stringReader, CsvMappingBuilder.Create().Build(), null!);
+        _ = Assert.ThrowsExactly<ArgumentNullException>(
+            () => CsvConverter.OpenRead<string>(stringReader,
+                                                CsvMappingBuilder.Create().Build(),
+                                                null!));
     }
 
     [TestMethod]
-    [ExpectedException(typeof(ArgumentNullException))]
+    //[ExpectedException(typeof(ArgumentNullException))]
     public void WriteTest1()
     {
         using var stringWriter = new StringWriter();
         using CsvWriter writer = Csv.OpenWrite(stringWriter, 1);
-        CsvConverter.Write(["Hi"], writer, CsvMappingBuilder.Create().Build(), null!);
+        _ = Assert.ThrowsExactly<ArgumentNullException>(
+            () => CsvConverter.Write(["Hi"], writer, CsvMappingBuilder.Create().Build(), null!));
     }
 
     [TestMethod]

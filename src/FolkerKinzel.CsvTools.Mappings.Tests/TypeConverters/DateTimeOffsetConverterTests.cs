@@ -51,17 +51,19 @@ public class DateTimeOffsetConverterTests
     }
 
     [TestMethod]
-    [ExpectedException(typeof(ArgumentNullException))]
-    public void DateTimeOffsetConverterTest7() => _ = new DateTimeOffsetConverter(format: null, parseExact: true);
-
-
-    [TestMethod]
-    [ExpectedException(typeof(ArgumentOutOfRangeException))]
-    public void DateTimeOffsetConverterTest8() => _ = new DateTimeOffsetConverter(styles: DateTimeStyles.NoCurrentDateDefault);
+    //[ExpectedException(typeof(ArgumentNullException))]
+    public void DateTimeOffsetConverterTest7() => _ = Assert.ThrowsExactly<ArgumentNullException>(
+            () => _ = new DateTimeOffsetConverter(format: null, parseExact: true));
 
     [TestMethod]
-    [ExpectedException(typeof(ArgumentOutOfRangeException))]
-    public void DateTimeOffsetConverterTest9() => _ = new DateTimeOffsetConverter(styles: DateTimeStyles.AssumeUniversal | DateTimeStyles.AssumeLocal);
+    //[ExpectedException(typeof(ArgumentOutOfRangeException))]
+    public void DateTimeOffsetConverterTest8() => _ = Assert.ThrowsExactly<ArgumentOutOfRangeException>(
+            () => _ = new DateTimeOffsetConverter(styles: DateTimeStyles.NoCurrentDateDefault));
+
+    [TestMethod]
+    //[ExpectedException(typeof(ArgumentOutOfRangeException))]
+    public void DateTimeOffsetConverterTest9() => _ = Assert.ThrowsExactly<ArgumentOutOfRangeException>(
+            () => _ = new DateTimeOffsetConverter(styles: DateTimeStyles.AssumeUniversal | DateTimeStyles.AssumeLocal));
 
     [TestMethod]
     public void DateTimeOffsetConverterTest10() => _ = new DateTimeOffsetConverter(styles: DateTimeStyles.AssumeUniversal);
@@ -105,8 +107,9 @@ public class DateTimeOffsetConverterTests
     }
 
     [TestMethod]
-    [ExpectedException(typeof(ArgumentNullException))]
-    public void FormatNullTest1() => new DateTimeOffsetConverter(format: null, parseExact: true);
+    //[ExpectedException(typeof(ArgumentNullException))]
+    public void FormatNullTest1() => _ = Assert.ThrowsExactly<ArgumentNullException>(
+            () => new DateTimeOffsetConverter(format: null, parseExact: true));
 
     
     [TestMethod]

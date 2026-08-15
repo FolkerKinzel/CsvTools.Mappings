@@ -7,7 +7,7 @@ public class Int16ConverterTests
 {
     private readonly Int16Converter _conv = new();
 
-    [DataTestMethod]
+    [TestMethod]
     [DataRow("")]
     [DataRow("   ")]
     [DataRow("bla")]
@@ -17,7 +17,7 @@ public class Int16ConverterTests
         Assert.IsFalse(_conv.TryParse(input.AsSpan(), out _));
     }
 
-    [DataTestMethod]
+    [TestMethod]
     [DataRow(4)]
     [DataRow(-3)]
     public void ConvertToStringTest1(int input)
@@ -35,6 +35,7 @@ public class Int16ConverterTests
     }
 
     [TestMethod]
-    [ExpectedException(typeof(ArgumentException))]
-    public void ValidateFormatTest() => new Int16Converter(format: "R");
+    //[ExpectedException(typeof(ArgumentException))]
+    public void ValidateFormatTest() => _ = Assert.ThrowsExactly<ArgumentException>(
+            () => new Int16Converter(format: "R"));
 }

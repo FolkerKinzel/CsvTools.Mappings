@@ -24,8 +24,9 @@ public class IReadOnlyListConverterTests
     }
 
     [TestMethod]
-    [ExpectedException(typeof(ArgumentNullException))]
-    public void IReadOnlyListConverterTest3() => _ = ((Int32Converter?)null)!.ToIReadOnlyListConverter("::");
+    //[ExpectedException(typeof(ArgumentNullException))]
+    public void IReadOnlyListConverterTest3() => _ = Assert.ThrowsExactly<ArgumentNullException>(
+            () => _ = ((Int32Converter?)null)!.ToIReadOnlyListConverter("::"));
 
     [TestMethod]
     public void ConvertToStringTest1()

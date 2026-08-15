@@ -20,14 +20,15 @@ public class Base64ConverterTests
     }
 
     [TestMethod]
-    [ExpectedException(typeof(FormatException))]
+    //[ExpectedException(typeof(FormatException))]
     public void ParseTest2()
     {
         TypeConverter<byte[]?> conv = Base64Converter.CreateNullable();
         Assert.IsNotNull(conv);
 
         Assert.IsNull(conv.Parse(default));
-        _ = conv.Parse("bl@!*abla".AsSpan());
+        _ = Assert.ThrowsExactly<FormatException>(
+            () => _ = conv.Parse("bl@!*abla".AsSpan()));
     }
 
     [TestMethod]
@@ -58,8 +59,9 @@ public class Base64ConverterTests
     }
 
     [TestMethod]
-    [ExpectedException(typeof(InvalidCastException))]
-    public void InvalidCastTest() => new IndexProperty<byte[]?>("prop", 0, Base64Converter.CreateNullable()).Value = 4711;
+    //[ExpectedException(typeof(InvalidCastException))]
+    public void InvalidCastTest() => _ = Assert.ThrowsExactly<InvalidCastException>(
+            () => new IndexProperty<byte[]?>("prop", 0, Base64Converter.CreateNullable()).Value = 4711);
 
     [TestMethod]
     public void CreateNonNullableTest1()

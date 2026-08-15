@@ -5,7 +5,7 @@ public class CharConverterTests
 {
     private readonly CharConverter _conv = new();
 
-    [DataTestMethod]
+    [TestMethod]
     [DataRow("")]
     [DataRow("   ")]
     [DataRow("bla")]
@@ -39,7 +39,8 @@ public class CharConverterTests
     }
 
     [TestMethod]
-    [ExpectedException(typeof(ArgumentException))]
-    public void ValidateFormatTest() => new ByteConverter(format: "R");
+    //[ExpectedException(typeof(ArgumentException))]
+    public void ValidateFormatTest() => _ = Assert.ThrowsExactly<ArgumentException>(
+            () => new ByteConverter(format: "R"));
     
 }

@@ -5,7 +5,7 @@ public class SingleConverterTests
 {
     private readonly SingleConverter _conv = new();
 
-    [DataTestMethod]
+    [TestMethod]
     [DataRow("")]
     [DataRow("   ")]
     [DataRow("bla")]
@@ -15,7 +15,7 @@ public class SingleConverterTests
         Assert.IsFalse(_conv.TryParse(input.AsSpan(), out _));
     }
 
-    [DataTestMethod]
+    [TestMethod]
     [DataRow(1.5f)]
     [DataRow(-3.8f)]
     public void ConvertToStringTest1(float input)
@@ -24,10 +24,11 @@ public class SingleConverterTests
         Assert.IsNotNull(_conv.ConvertToString(input));
     }
 
-    [DataTestMethod]
+    [TestMethod]
     [DataRow("D")]
     //[DataRow("R")]
     [DataRow("X")]
-    [ExpectedException(typeof(ArgumentException))]
-    public void ValidateFormatTest(string? format) => new SingleConverter(format: format);
+    //[ExpectedException(typeof(ArgumentException))]
+    public void ValidateFormatTest(string? format) => _ = Assert.ThrowsExactly<ArgumentException>(
+            () => new SingleConverter(format: format));
 }

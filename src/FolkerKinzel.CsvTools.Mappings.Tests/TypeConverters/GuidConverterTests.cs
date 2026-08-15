@@ -15,7 +15,7 @@ public class GuidConverterTests
         Assert.IsFalse(_conv.AcceptsNull);
     }
 
-    [DataTestMethod()]
+    [TestMethod()]
     [DataRow(null)]
     [DataRow("")]
     public void GuidConverterTest2(string? format)
@@ -25,8 +25,9 @@ public class GuidConverterTests
     }
 
     [TestMethod()]
-    [ExpectedException(typeof(ArgumentException))]
-    public void GuidConverterTest4() => _ = new GuidConverter("bla");
+    //[ExpectedException(typeof(ArgumentException))]
+    public void GuidConverterTest4() => _ = Assert.ThrowsExactly<ArgumentException>(
+            () => _ = new GuidConverter("bla"));
 
 
     [TestMethod()]

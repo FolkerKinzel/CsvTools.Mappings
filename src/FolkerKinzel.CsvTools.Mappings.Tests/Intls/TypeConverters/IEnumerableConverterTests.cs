@@ -1,11 +1,5 @@
-﻿using FolkerKinzel.CsvTools.Mappings.TypeConverters;
-using FolkerKinzel.CsvTools.Mappings.Intls.DynamicProperties;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using FolkerKinzel.CsvTools.Mappings.Intls.DynamicProperties;
+using FolkerKinzel.CsvTools.Mappings.TypeConverters;
 
 namespace FolkerKinzel.CsvTools.Mappings.Intls.TypeConverters.Tests;
 
@@ -45,16 +39,19 @@ public class IEnumerableConverterTests
     }
 
     [TestMethod()]
-    [ExpectedException(typeof(ArgumentNullException))]
-    public void IEnumerableConverterTest2() => _ = new Int32Converter().ToIEnumerableConverter(null!);
+    //[ExpectedException(typeof(ArgumentNullException))]
+    public void IEnumerableConverterTest2() => _ = Assert.ThrowsExactly<ArgumentNullException>(
+            () => _ = new Int32Converter().ToIEnumerableConverter(null!));
 
     [TestMethod]
-    [ExpectedException(typeof(ArgumentNullException))]
-    public void IEnumerableConverterTest2b() => _ = ((Int32Converter?)null)!.ToIEnumerableConverter("::");
+    //[ExpectedException(typeof(ArgumentNullException))]
+    public void IEnumerableConverterTest2b() => _ = Assert.ThrowsExactly<ArgumentNullException>(
+            () => _ = ((Int32Converter?)null)!.ToIEnumerableConverter("::"));
 
     [TestMethod()]
-    [ExpectedException(typeof(ArgumentException))]
-    public void IEnumerableConverterTest3() => _ = new Int32Converter().ToIEnumerableConverter("");
+    //[ExpectedException(typeof(ArgumentException))]
+    public void IEnumerableConverterTest3() => _ = Assert.ThrowsExactly<ArgumentException>(
+            () => _ = new Int32Converter().ToIEnumerableConverter(""));
 
     [TestMethod]
     public void IEnumerableConverterTest4()

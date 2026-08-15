@@ -5,7 +5,7 @@ public class DoubleConverterTests
 {
     private readonly DoubleConverter _conv = new();
 
-    [DataTestMethod]
+    [TestMethod]
     [DataRow("")]
     [DataRow("   ")]
     [DataRow("bla")]
@@ -15,7 +15,7 @@ public class DoubleConverterTests
         Assert.IsFalse(_conv.TryParse(input.AsSpan(), out _));
     }
 
-    [DataTestMethod]
+    [TestMethod]
     [DataRow(1.5)]
     [DataRow(-3.8)]
     public void ConvertToStringTest1(Double input)
@@ -38,14 +38,15 @@ public class DoubleConverterTests
         Assert.AreEqual(d, d2);
     }
 
-    [DataTestMethod]
+    [TestMethod]
     [DataRow("D")]
     //[DataRow("R")]
     [DataRow("X")]
-    [ExpectedException(typeof(ArgumentException))]
-    public void ValidateFormatTest1(string? format) => _ = new DoubleConverter(format: format);
+    //[ExpectedException(typeof(ArgumentException))]
+    public void ValidateFormatTest1(string? format) => _ = Assert.ThrowsExactly<ArgumentException>(
+            () => _ = new DoubleConverter(format: format));
 
-    [DataTestMethod]
+    [TestMethod]
     [DataRow("DD")]
     [DataRow("XX")]
     public void ValidateFormatTest2(string? format) => _ = new DoubleConverter(format: format);

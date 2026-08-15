@@ -8,7 +8,7 @@ public class DecimalConverterTests
 {
     private readonly DecimalConverter _conv = new();
 
-    [DataTestMethod]
+    [TestMethod]
     [DataRow("")]
     [DataRow("   ")]
     [DataRow("bla")]
@@ -18,7 +18,7 @@ public class DecimalConverterTests
         Assert.IsFalse(_conv.TryParse(input.AsSpan(), out _));
     }
 
-    [DataTestMethod]
+    [TestMethod]
     [DataRow(1.5)]
     [DataRow(-3.8)]
     public void ConvertToStringTest1(Double input)
@@ -27,10 +27,11 @@ public class DecimalConverterTests
         Assert.IsNotNull(_conv.ConvertToString((Decimal)input));
     }
 
-    [DataTestMethod]
+    [TestMethod]
     [DataRow("D")]
     [DataRow("R")]
     [DataRow("X")]
-    [ExpectedException(typeof(ArgumentException))]
-    public void ValidateFormatTest(string? format) => new DecimalConverter(format: format);
+    //[ExpectedException(typeof(ArgumentException))]
+    public void ValidateFormatTest(string? format) => _ = Assert.ThrowsExactly<ArgumentException>(
+            () => new DecimalConverter(format: format));
 }

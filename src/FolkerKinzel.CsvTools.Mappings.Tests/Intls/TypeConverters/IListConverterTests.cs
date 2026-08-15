@@ -26,8 +26,9 @@ public class IListConverterTests
     }
 
     [TestMethod]
-    [ExpectedException(typeof(ArgumentNullException))]
-    public void IListConverterTest3() => _ = ((Int32Converter?)null)!.ToIListConverter("::");
+    //[ExpectedException(typeof(ArgumentNullException))]
+    public void IListConverterTest3() => _ = Assert.ThrowsExactly<ArgumentNullException>(
+            () => _ = ((Int32Converter?)null)!.ToIListConverter("::"));
 
     [TestMethod]
     public void ConvertToStringTest1()

@@ -5,7 +5,7 @@ public class SByteConverterTests
 {
     private readonly SByteConverter _conv = new();
 
-    [DataTestMethod]
+    [TestMethod]
     [DataRow("")]
     [DataRow("   ")]
     [DataRow("bla")]
@@ -15,7 +15,7 @@ public class SByteConverterTests
         Assert.IsFalse(_conv.TryParse(input.AsSpan(), out _));
     }
 
-    [DataTestMethod]
+    [TestMethod]
     [DataRow(4)]
     [DataRow(-3)]
     public void ConvertToStringTest1(int input)
@@ -33,6 +33,7 @@ public class SByteConverterTests
     }
 
     [TestMethod]
-    [ExpectedException(typeof(ArgumentException))]
-    public void ValidateFormatTest() => new SByteConverter(format: "R");
+    //[ExpectedException(typeof(ArgumentException))]
+    public void ValidateFormatTest() => _ = Assert.ThrowsExactly<ArgumentException>(
+            () => new SByteConverter(format: "R"));
 }

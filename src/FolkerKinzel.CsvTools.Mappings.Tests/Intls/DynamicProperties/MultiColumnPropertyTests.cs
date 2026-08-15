@@ -170,30 +170,33 @@ public class MultiColumnPropertyTests
     }
 
     [TestMethod]
-    [ExpectedException(typeof(InvalidOperationException))]
+    //[ExpectedException(typeof(InvalidOperationException))]
     public void ValueTest1()
     {
         var conv = new SumConverter(CsvMappingBuilder.Create());
         CsvMapping mapping = CsvMappingBuilder.Create().AddProperty("Prop", conv).Build();
-        _ = mapping["Prop"].Value;
+        _ = Assert.ThrowsExactly<InvalidOperationException>(
+            () => _ = mapping["Prop"].Value);
     }
 
     [TestMethod]
-    [ExpectedException(typeof(InvalidOperationException))]
+    //[ExpectedException(typeof(InvalidOperationException))]
     public void ValueTest2()
     {
         var conv = new SumConverter(CsvMappingBuilder.Create());
         CsvMapping mapping = CsvMappingBuilder.Create().AddProperty("Prop", conv).Build();
-        mapping["Prop"].Value = 7;
+        _ = Assert.ThrowsExactly<InvalidOperationException>(
+            () => _ = mapping["Prop"].Value = 7);
     }
 
     [TestMethod]
-    [ExpectedException(typeof(InvalidOperationException))]
+    //[ExpectedException(typeof(InvalidOperationException))]
     public void ValueTest3()
     {
         var conv = new SumConverter(CsvMappingBuilder.Create());
         CsvMapping mapping = CsvMappingBuilder.Create().AddProperty("Prop", conv).Build();
-        mapping["Prop"].AsITypedProperty<int?>().Value = 7;
+        _ = Assert.ThrowsExactly<InvalidOperationException>(
+            () => _ = mapping["Prop"].AsITypedProperty<int?>().Value = 7);
     }
 
     [TestMethod]

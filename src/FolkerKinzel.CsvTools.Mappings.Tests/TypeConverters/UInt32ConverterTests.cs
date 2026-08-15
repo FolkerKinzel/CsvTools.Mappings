@@ -5,7 +5,7 @@ public class UInt32ConverterTests
 {
     private readonly UInt32Converter _conv = new();
 
-    [DataTestMethod]
+    [TestMethod]
     [DataRow("")]
     [DataRow("   ")]
     [DataRow("bla")]
@@ -31,6 +31,7 @@ public class UInt32ConverterTests
     }
 
     [TestMethod]
-    [ExpectedException(typeof(ArgumentException))]
-    public void ValidateFormatTest() => new UInt32Converter(format: "R");
+    //[ExpectedException(typeof(ArgumentException))]
+    public void ValidateFormatTest() => _ = Assert.ThrowsExactly<ArgumentException>(
+            () => _ = new UInt32Converter(format: "R"));
 }

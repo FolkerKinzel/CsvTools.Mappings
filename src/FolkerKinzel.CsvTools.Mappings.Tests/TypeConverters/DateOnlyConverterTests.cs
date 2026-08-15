@@ -23,8 +23,9 @@ public class DateOnlyConverterTests
     public void DateOnlyConverterTest2() => _ = new DateOnlyConverter(format: null);
 
     [TestMethod]
-    [ExpectedException(typeof(ArgumentNullException))]
-    public void FormatNullTest1() => new DateOnlyConverter(format: null, parseExact: true);
+    //[ExpectedException(typeof(ArgumentNullException))]
+    public void FormatNullTest1() => _ = Assert.ThrowsExactly<ArgumentNullException>(
+            () => new DateOnlyConverter(format: null, parseExact: true));
 
     [TestMethod]
     public void ParseExactTest1()

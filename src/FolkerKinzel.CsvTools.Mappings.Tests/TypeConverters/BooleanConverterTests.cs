@@ -16,7 +16,7 @@ public class BooleanConverterTests
         Assert.IsTrue(result);
     }
 
-    [DataTestMethod]
+    [TestMethod]
     [DataRow("")]
     [DataRow("   ")]
     [DataRow("bla")]
@@ -26,7 +26,7 @@ public class BooleanConverterTests
         Assert.IsFalse(_conv.TryParse(input.AsSpan(), out _));
     }
 
-    [DataTestMethod]
+    [TestMethod]
     [DataRow(true)]
     [DataRow(false)]
     public void ConvertToStringTest1(bool input)

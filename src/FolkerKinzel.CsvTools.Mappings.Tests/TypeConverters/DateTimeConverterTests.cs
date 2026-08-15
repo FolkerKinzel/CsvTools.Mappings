@@ -55,7 +55,7 @@ public class DateTimeConverterTests
         Assert.AreEqual(now, now2);
     }
 
-    [DataTestMethod()]
+    [TestMethod()]
     [DataRow("1974-02-16")]
     [DataRow("1974/02/16")]
     public void ParseTest(string s)
@@ -68,8 +68,9 @@ public class DateTimeConverterTests
     }
 
     [TestMethod]
-    [ExpectedException(typeof(ArgumentNullException))]
-    public void FormatNullTest1() => new DateTimeConverter(format: null, parseExact: true);
+    //[ExpectedException(typeof(ArgumentNullException))]
+    public void FormatNullTest1() => _ = Assert.ThrowsExactly<ArgumentNullException>(
+            () => new DateTimeConverter(format: null, parseExact: true));
 
     [TestMethod]
     public void ParseExactTest1()

@@ -36,12 +36,14 @@ public class TimeSpanConverterTests
     }
 
     [TestMethod]
-    [ExpectedException(typeof(ArgumentNullException))]
-    public void TimeSpanConverterTest6() => _ = new TimeSpanConverter(format: null!, parseExact: true);
+    //[ExpectedException(typeof(ArgumentNullException))]
+    public void TimeSpanConverterTest6() => _ = Assert.ThrowsExactly<ArgumentNullException>(
+            () => _ = new TimeSpanConverter(format: null!, parseExact: true));
 
     [TestMethod]
-    [ExpectedException(typeof(ArgumentOutOfRangeException))]
-    public void TimeSpanConverterTest7() => _ = new TimeSpanConverter(parseExact: true, styles: (TimeSpanStyles)4711);
+    //[ExpectedException(typeof(ArgumentOutOfRangeException))]
+    public void TimeSpanConverterTest7() => _ = Assert.ThrowsExactly<ArgumentOutOfRangeException>(
+            () => _ = new TimeSpanConverter(parseExact: true, styles: (TimeSpanStyles)4711));
 
     [TestMethod]
     public void TimeSpanConverterTest8() => _ = new TimeSpanConverter(parseExact: true, styles: TimeSpanStyles.AssumeNegative);
@@ -77,8 +79,9 @@ public class TimeSpanConverterTests
     }
 
     [TestMethod]
-    [ExpectedException(typeof(ArgumentNullException))]
-    public void FormatNullTest1() => new TimeSpanConverter(format: null, parseExact: true);
+    //[ExpectedException(typeof(ArgumentNullException))]
+    public void FormatNullTest1() => _ = Assert.ThrowsExactly<ArgumentNullException>(
+            () => _ = new TimeSpanConverter(format: null, parseExact: true));
 
     [TestMethod]
     public void ParseExactTest1()

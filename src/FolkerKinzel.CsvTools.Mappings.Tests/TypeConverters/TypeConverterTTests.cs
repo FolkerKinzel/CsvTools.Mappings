@@ -23,18 +23,20 @@ public class TypeConverterTTests
     }
 
     [TestMethod]
-    [ExpectedException(typeof(FormatException))]
+    //[ExpectedException(typeof(FormatException))]
     public void ParseTest3()
     {
         var conv = new Int32Converter();
-        Assert.AreEqual(conv.DefaultValue, conv.Parse("blabla".AsSpan()));
+        _ = Assert.ThrowsExactly<FormatException>(
+            () => _ = conv.Parse("blabla".AsSpan()));
     }
 
     [TestMethod]
-    [ExpectedException(typeof(FormatException))]
+    //[ExpectedException(typeof(FormatException))]
     public void ParseTest4()
     {
         var conv = new Int32Converter();
-        Assert.AreEqual(conv.DefaultValue, conv.Parse("blablaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa".AsSpan()));
+        _ = Assert.ThrowsExactly<FormatException>(
+            () => conv.Parse("blablaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa".AsSpan()));
     }
 }

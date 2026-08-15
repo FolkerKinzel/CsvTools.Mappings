@@ -20,11 +20,11 @@ public class EnumConverterTests
     //}
 
     [TestMethod()]
-    [ExpectedException(typeof(ArgumentException))]
+    //[ExpectedException(typeof(ArgumentException))]
     public void EnumConverterTest3()
     {
-        var conv = new EnumConverter<TypeCode>(format: "bla");
-        Assert.IsInstanceOfType<EnumConverter<TypeCode>>(conv);
+        _ = Assert.ThrowsExactly<ArgumentException>(
+            () => _ = new EnumConverter<TypeCode>(format: "bla"));
     }
 
     [TestMethod()]
@@ -35,9 +35,12 @@ public class EnumConverterTests
     }
 
     [TestMethod()]
-    [ExpectedException(typeof(InvalidCastException))]
+    //[ExpectedException(typeof(InvalidCastException))]
     public void EnumConverterTest5()
-        => new ColumnNameProperty<DayOfWeek>("prop", ["column"], new EnumConverter<DayOfWeek>()).Value = null;
+        => _ = Assert.ThrowsExactly<InvalidCastException>(
+            () => new ColumnNameProperty<DayOfWeek>("prop",
+                                                    ["column"],
+                                                    new EnumConverter<DayOfWeek>()).Value = null);
 
     [TestMethod]
     public void RoundtripTest1()
@@ -105,18 +108,19 @@ public class EnumConverterTests
     }
 
     [TestMethod]
-    [ExpectedException(typeof(FormatException))]
+    //[ExpectedException(typeof(FormatException))]
     public void RoundtripTest5()
     {
         var conv = new EnumConverter<TypeCode>(ignoreCase: false);
 
         string s = TypeCode.DateTime.ToString().ToUpperInvariant();
 
-        _ = (TypeCode?)conv.Parse(s.AsSpan());
+        _ = Assert.ThrowsExactly<FormatException>(
+            () => _ = (TypeCode?)conv.Parse(s.AsSpan()));
     }
 
     [TestMethod]
-    [ExpectedException(typeof(FormatException))]
+    //[ExpectedException(typeof(FormatException))]
     public void RoundtripTest6()
     {
         TypeCode val = TypeCode.DateTime;
@@ -127,10 +131,11 @@ public class EnumConverterTests
         Assert.IsNotNull(s);
 
         s = s!.ToUpperInvariant();
-        _ = (TypeCode?)conv.Parse(s.AsSpan());
+        _ = Assert.ThrowsExactly<FormatException>(
+            () => _ = (TypeCode?)conv.Parse(s.AsSpan()));
     }
 
-    [DataTestMethod]
+    [TestMethod]
     [DataRow(false, false)]
     [DataRow(false, true)]
     [DataRow(true, false)]
@@ -149,7 +154,7 @@ public class EnumConverterTests
         Assert.IsNull(conv.Parse(s.AsSpan()));
     }
 
-    [DataTestMethod]
+    [TestMethod]
     [DataRow(false, false)]
     [DataRow(false, true)]
     [DataRow(true, false)]
@@ -168,7 +173,7 @@ public class EnumConverterTests
         Assert.IsNull(conv.Parse(s.AsSpan()));
     }
 
-    [DataTestMethod]
+    [TestMethod]
     [DataRow(false, false)]
     [DataRow(false, true)]
     [DataRow(true, false)]
@@ -185,7 +190,7 @@ public class EnumConverterTests
         Assert.IsTrue(Convert.IsDBNull(conv.Parse(s.AsSpan())));
     }
 
-    [DataTestMethod]
+    [TestMethod]
     [DataRow(false, false)]
     [DataRow(false, true)]
     [DataRow(true, false)]
@@ -214,7 +219,7 @@ public class EnumConverterTests
         Assert.AreEqual(val, conv.Parse(s.AsSpan()));
     }
 
-    [DataTestMethod]
+    [TestMethod]
     [DataRow("G")]
     [DataRow("g")]
     [DataRow("D")]

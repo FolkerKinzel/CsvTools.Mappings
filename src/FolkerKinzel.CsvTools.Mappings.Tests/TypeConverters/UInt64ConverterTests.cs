@@ -5,7 +5,7 @@ public class UInt64ConverterTests
 {
     private readonly UInt64Converter _conv = new();
 
-    [DataTestMethod]
+    [TestMethod]
     [DataRow("")]
     [DataRow("   ")]
     [DataRow("bla")]
@@ -31,6 +31,7 @@ public class UInt64ConverterTests
     }
 
     [TestMethod]
-    [ExpectedException(typeof(ArgumentException))]
-    public void ValidateFormatTest() => new UInt64Converter(format: "R");
+    //[ExpectedException(typeof(ArgumentException))]
+    public void ValidateFormatTest() => _ = Assert.ThrowsExactly<ArgumentException>(
+            () => _ = new UInt64Converter(format: "R"));
 }

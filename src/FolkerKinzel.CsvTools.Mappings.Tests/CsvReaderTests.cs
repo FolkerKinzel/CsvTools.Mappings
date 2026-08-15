@@ -8,12 +8,14 @@ namespace FolkerKinzel.CsvTools.Mappings.Tests;
 public class CsvReaderTests
 {
     [TestMethod]
-    [ExpectedException(typeof(NotSupportedException))]
+    //[ExpectedException(typeof(NotSupportedException))]
     public void ResetTest()
     {
         using var stringReader = new StringReader("");
-        using CsvReader<dynamic> objectReader = CsvConverter.OpenRead(stringReader, CsvMappingBuilder.Create().Build(), dyn => dyn);
-        ((IEnumerator)objectReader).Reset();
+        using CsvReader<dynamic> objectReader = 
+            CsvConverter.OpenRead(stringReader, CsvMappingBuilder.Create().Build(), dyn => dyn);
+        _ = Assert.ThrowsExactly<NotSupportedException>(
+            () => ((IEnumerator)objectReader).Reset());
     }
 
     [TestMethod]
@@ -24,7 +26,7 @@ public class CsvReaderTests
                                                                       CsvMappingBuilder.Create().Build(),
                                                                       dyn => dyn,
                                                                       isHeaderPresent: false);
-        Assert.AreEqual(1, objectReader.AsWeakEnumerable().Count());
+        Assert.HasCount(1, objectReader.AsWeakEnumerable());
     }
 
     [TestMethod]

@@ -24,8 +24,9 @@ public class ArrayConverterTests
     }
 
     [TestMethod]
-    [ExpectedException(typeof(ArgumentNullException))]
-    public void ArrayConverterTest3() => _ = ((Int32Converter?)null)!.ToArrayConverter("::");
+    //[ExpectedException(typeof(ArgumentNullException))]
+    public void ArrayConverterTest3() => _ = Assert.ThrowsExactly<ArgumentNullException>(
+            () => _ = ((Int32Converter?)null)!.ToArrayConverter("::"));
 
     [TestMethod]
     public void ConvertToStringTest1()

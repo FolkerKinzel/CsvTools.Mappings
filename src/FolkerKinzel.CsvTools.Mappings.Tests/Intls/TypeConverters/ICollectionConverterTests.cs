@@ -24,8 +24,9 @@ public class ICollectionConverterTests
     }
 
     [TestMethod]
-    [ExpectedException(typeof(ArgumentNullException))]
-    public void ICollectionConverterTest3() => _ = ((Int32Converter?)null)!.ToICollectionConverter("::");
+    //[ExpectedException(typeof(ArgumentNullException))]
+    public void ICollectionConverterTest3() => _ = Assert.ThrowsExactly<ArgumentNullException>(
+            () => _ = ((Int32Converter?)null)!.ToICollectionConverter("::"));
 
     [TestMethod]
     public void ConvertToStringTest1()

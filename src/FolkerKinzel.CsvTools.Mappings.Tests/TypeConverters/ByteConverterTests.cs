@@ -8,7 +8,7 @@ public class ByteConverterTests
 {
     private readonly ByteConverter _conv = new();
 
-    [DataTestMethod]
+    [TestMethod]
     [DataRow("")]
     [DataRow("   ")]
     [DataRow("bla")]
@@ -26,8 +26,9 @@ public class ByteConverterTests
     }
 
     [TestMethod]
-    [ExpectedException(typeof(ArgumentException))]
-    public void ValidateFormatTest() => new ByteConverter(format: "R");
+    //[ExpectedException(typeof(ArgumentException))]
+    public void ValidateFormatTest() => _ = Assert.ThrowsExactly<ArgumentException>(
+            () => new ByteConverter(format: "R"));
 
     [TestMethod]
     public void ToHexConverterTest1()
@@ -35,7 +36,7 @@ public class ByteConverterTests
         var byteConv = new ByteConverter(format: "X", styles: NumberStyles.HexNumber);
         Assert.AreEqual("X", byteConv.Format);
 
-        var hexConv1 = byteConv.ToHexConverter();
+        TypeConverter<byte> hexConv1 = byteConv.ToHexConverter();
         Assert.AreSame(hexConv1, byteConv);
     }
 }

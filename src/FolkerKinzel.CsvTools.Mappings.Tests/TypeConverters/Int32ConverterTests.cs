@@ -8,7 +8,7 @@ public class Int32ConverterTests
 {
     private readonly Int32Converter _conv = new();
 
-    [DataTestMethod]
+    [TestMethod]
     [DataRow("")]
     [DataRow("   ")]
     [DataRow("bla")]
@@ -18,7 +18,7 @@ public class Int32ConverterTests
         Assert.IsFalse(_conv.TryParse(input.AsSpan(), out _));
     }
 
-    [DataTestMethod]
+    [TestMethod]
     [DataRow(4)]
     [DataRow(-3)]
     public void ConvertToStringTest1(int input)
@@ -44,8 +44,7 @@ public class Int32ConverterTests
         Assert.AreNotSame(conv, intConverter);
         Assert.AreEqual("X", ((Int32Converter)conv).Format);
         Assert.IsTrue(((Int32Converter)conv).Styles.HasFlag(NumberStyles.AllowHexSpecifier));
-
-        Assert.AreSame<object>(conv, ((IHexConverter<int>)conv));
+        Assert.IsNotNull(conv as IHexConverter<int>);
     }
 
     [TestMethod]
@@ -79,6 +78,7 @@ public class Int32ConverterTests
     }
 
     [TestMethod]
-    [ExpectedException(typeof(ArgumentException))]
-    public void ValidateFormatTest() => new Int32Converter(format: "R");
+    //[ExpectedException(typeof(ArgumentException))]
+    public void ValidateFormatTest() => _ = Assert.ThrowsExactly<ArgumentException>(
+            () => new Int32Converter(format: "R"));
 }

@@ -11,7 +11,7 @@ public class DBNullConverterTests
         TypeConverter<object> conv1 = new Int32Converter(throwing: false)
                                       .ToNullableConverter()
                                       .ToDBNullConverter();
-        Assert.AreEqual(conv1.DataType, typeof(object));
+        Assert.AreEqual(typeof(object), conv1.DataType);
         Assert.IsTrue(Convert.IsDBNull(conv1.DefaultValue));
         Assert.IsTrue(conv1.AcceptsNull);
         Assert.IsTrue(conv1.TryParse("42".AsSpan(), out object? result));
@@ -24,14 +24,16 @@ public class DBNullConverterTests
     }
 
     [TestMethod]
-    [ExpectedException(typeof(ArgumentException))]
-    public void DBNullConverterTest() => _ = new Int32Converter().ToDBNullConverter();
+    //[ExpectedException(typeof(ArgumentException))]
+    public void DBNullConverterTest() => _ = Assert.ThrowsExactly<ArgumentException>(
+            () => _ = new Int32Converter().ToDBNullConverter());
 
     [TestMethod]
-    [ExpectedException(typeof(ArgumentNullException))]
+    //[ExpectedException(typeof(ArgumentNullException))]
     public void DBNullConverterTest3()
     {
         TypeConverter<int>? conv1 = null;
-        _ = conv1!.ToDBNullConverter();
+        _ = Assert.ThrowsExactly<ArgumentNullException>(
+            () => _ = conv1!.ToDBNullConverter());
     }
 }

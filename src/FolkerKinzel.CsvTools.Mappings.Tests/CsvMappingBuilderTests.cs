@@ -6,9 +6,10 @@ namespace FolkerKinzel.CsvTools.Mappings.Tests;
 public class CsvMappingBuilderTests
 {
     [TestMethod]
-    [ExpectedException(typeof(ArgumentNullException))]
+    //[ExpectedException(typeof(ArgumentNullException))]
     public void MultiColumnPropertyTest2()
-        => _ = CsvMappingBuilder.Create().AddProperty("PropName", (MultiColumnTypeConverter<int>)null!);
+        => _ = Assert.ThrowsExactly<ArgumentNullException>(
+            () => CsvMappingBuilder.Create().AddProperty("PropName", (MultiColumnTypeConverter<int>)null!));
 
     [TestMethod()]
     public void CreateAndBuildTest1()

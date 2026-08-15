@@ -50,17 +50,19 @@ public class StringConverterTests
         Assert.AreEqual(test, conv.ConvertToString(test));
     }
 
-    [ExpectedException(typeof(InvalidCastException))]
+    //[ExpectedException(typeof(InvalidCastException))]
     [TestMethod()]
     public void ConvertToStringTest_ThrowOnInvalidType()
     {
         TypeConverter<string> conv = StringConverter.CreateNonNullable();
 
-        new IndexProperty<string>("prop", 0,  conv).Value = 4711;
+        _ = Assert.ThrowsExactly<InvalidCastException>(
+            () => new IndexProperty<string>("prop", 0,  conv).Value = 4711);
     }
 
-    [ExpectedException(typeof(InvalidCastException))]
+    //[ExpectedException(typeof(InvalidCastException))]
     [TestMethod()]
     public void ConvertToStringTest_ThrowOnDBNull()
-        => new IndexProperty<string?>("prop",0, StringConverter.CreateNullable()).Value = DBNull.Value;
+        => _ = Assert.ThrowsExactly<InvalidCastException>(
+            () => new IndexProperty<string?>("prop",0, StringConverter.CreateNullable()).Value = DBNull.Value);
 }

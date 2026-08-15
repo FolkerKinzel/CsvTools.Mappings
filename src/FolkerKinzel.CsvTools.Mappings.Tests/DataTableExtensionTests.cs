@@ -96,7 +96,7 @@ public class DataTableExtensionTests
     }
 
     [TestMethod]
-    [ExpectedException(typeof(ArgumentException))]
+    //[ExpectedException(typeof(ArgumentException))]
     public void ReadWithWrongMappingTest1()
     {
         var converter = new Int32Converter();
@@ -112,11 +112,12 @@ public class DataTableExtensionTests
             """);
         using var csvReader = new CsvReader(stringReader);
 
-        table.ReadCsv(csvReader, mapping);
+        _ = Assert.ThrowsExactly<ArgumentException>(
+            () => table.ReadCsv(csvReader, mapping));
     }
 
     [TestMethod]
-    [ExpectedException(typeof(ArgumentException))]
+    //[ExpectedException(typeof(ArgumentException))]
     public void WriteWithWrongMappingTest1()
     {
         var converter = new Int32Converter();
@@ -130,6 +131,7 @@ public class DataTableExtensionTests
 
         using var stringWriter = new StringWriter();
         using var csvWriter = new CsvWriter(stringWriter, ["A", "B"]);
-        table.WriteCsv(csvWriter, mapping);
+        _ = Assert.ThrowsExactly<ArgumentException>(
+            () => table.WriteCsv(csvWriter, mapping));
     }
 }

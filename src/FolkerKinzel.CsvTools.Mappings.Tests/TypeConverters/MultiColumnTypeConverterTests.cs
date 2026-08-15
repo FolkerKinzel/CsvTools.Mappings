@@ -17,10 +17,7 @@ public class MultiColumnTypeConverterTests
 
         public override object Clone() => new MultiIntConverter(this);
 
-        protected override void DoConvertToCsv(int value)
-        {
-            throw new NotImplementedException();
-        }
+        protected override void DoConvertToCsv(int value) => throw new NotImplementedException();
 
         protected override bool TryParse(out int result)
         {
@@ -30,15 +27,17 @@ public class MultiColumnTypeConverterTests
     }
 
     [TestMethod]
-    [ExpectedException(typeof(ArgumentNullException))]
-    public void CtorTest() => _ = new MultiIntConverter((CsvMappingBuilder?)null!, false);
+    //[ExpectedException(typeof(ArgumentNullException))]
+    public void CtorTest() => _ = Assert.ThrowsExactly<ArgumentNullException>(
+            () => _ = new MultiIntConverter((CsvMappingBuilder?)null!, false));
 
     [TestMethod]
-    [ExpectedException(typeof(InvalidCastException))]
+    //[ExpectedException(typeof(InvalidCastException))]
     public void ConvertToCsvTest1()
     {
         var conv = new MultiIntConverter(CsvMappingBuilder.Create(), false);
-        conv.ConvertToCsv(null);
+        _ = Assert.ThrowsExactly<InvalidCastException>(
+            () => conv.ConvertToCsv(null));
     }
 
     [TestMethod]
@@ -49,10 +48,10 @@ public class MultiColumnTypeConverterTests
     }
 
     [TestMethod]
-    [ExpectedException (typeof(FormatException))]
+    //[ExpectedException (typeof(FormatException))]
     public void ParseTest2()
     {
         var conv = new MultiIntConverter(CsvMappingBuilder.Create(), true);
-        Assert.AreEqual(0, conv.Parse());
+        _ = Assert.ThrowsExactly<FormatException>(() => conv.Parse());
     }
 }

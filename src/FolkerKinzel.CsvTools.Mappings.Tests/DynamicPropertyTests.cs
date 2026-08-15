@@ -1,8 +1,6 @@
-﻿using System;
-using FolkerKinzel.CsvTools.Mappings.TypeConverters;
+﻿using FolkerKinzel.CsvTools.Mappings.Intls.DynamicProperties;
 using FolkerKinzel.CsvTools.Mappings.Intls.TypeConverters;
-using FolkerKinzel.CsvTools.Mappings.Intls.DynamicProperties;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+using FolkerKinzel.CsvTools.Mappings.TypeConverters;
 
 namespace FolkerKinzel.CsvTools.Mappings.Tests;
 
@@ -12,26 +10,30 @@ public class DynamicPropertyTests
     [TestMethod()]
     public void CsvPropertyTest1()
     {
-        var prop = new  ColumnNameProperty<string?>("Prop", ["Col1"], StringConverter.CreateNullable());
+        var prop = new ColumnNameProperty<string?>("Prop", ["Col1"], StringConverter.CreateNullable());
         Assert.IsNotNull(prop);
     }
 
     [TestMethod()]
-    [ExpectedException(typeof(ArgumentNullException))]
-    public void CsvPropertyTest2() => _ = new ColumnNameProperty<string?>(null!, ["Col1"], StringConverter.CreateNullable());
+    //[ExpectedException(typeof(ArgumentNullException))]
+    public void CsvPropertyTest2() => _ = Assert.ThrowsExactly<ArgumentNullException>(
+            () => _ = new ColumnNameProperty<string?>(null!, ["Col1"], StringConverter.CreateNullable()));
 
     [TestMethod()]
-    [ExpectedException(typeof(ArgumentNullException))]
-    public void CsvPropertyTest3() => _ = new ColumnNameProperty<string?>("Prop", null!, StringConverter.CreateNullable());
+    //[ExpectedException(typeof(ArgumentNullException))]
+    public void CsvPropertyTest3() => _ = Assert.ThrowsExactly<ArgumentNullException>(
+            () => _ = new ColumnNameProperty<string?>("Prop", null!, StringConverter.CreateNullable()));
 
     [TestMethod()]
-    [ExpectedException(typeof(ArgumentNullException))]
-    public void CsvPropertyTest4() => _ = new ColumnNameProperty<string?>("Prop", ["Col1"], null!);
+    //[ExpectedException(typeof(ArgumentNullException))]
+    public void CsvPropertyTest4() => _ = Assert.ThrowsExactly<ArgumentNullException>(
+            () => _ = new ColumnNameProperty<string?>("Prop", ["Col1"], null!));
 
     [TestMethod()]
-    [ExpectedException(typeof(ArgumentException))]
+    //[ExpectedException(typeof(ArgumentException))]
     public void CsvPropertyTest5()
-        => _ = new ColumnNameProperty<string?>("Ähh", ["Col1"], StringConverter.CreateNullable());
+        => _ = Assert.ThrowsExactly<ArgumentException>(
+            () => _ = new ColumnNameProperty<string?>("Ähh", ["Col1"], StringConverter.CreateNullable()));
 
     [TestMethod()]
     public void CsvPropertyTest7()
@@ -44,25 +46,29 @@ public class DynamicPropertyTests
         var prop = new IndexProperty<string?>(propertyName, 0, StringConverter.CreateNullable());
 
         Assert.IsNotNull(prop);
-        Assert.AreEqual(prop.PropertyName, propertyName);
+        Assert.AreEqual(propertyName, prop.PropertyName);
         Assert.IsInstanceOfType<StringConverterIntl>(((ITypedProperty<string?>)prop).Converter);
     }
 
     [TestMethod()]
-    [ExpectedException(typeof(ArgumentOutOfRangeException))]
-    public void CsvPropertyTest10() => _ = new IndexProperty<string?>("propertyName", -1, StringConverter.CreateNullable());
+    //[ExpectedException(typeof(ArgumentOutOfRangeException))]
+    public void CsvPropertyTest10() => _ = Assert.ThrowsExactly<ArgumentOutOfRangeException>(
+            () => _ = new IndexProperty<string?>("propertyName", -1, StringConverter.CreateNullable()));
 
     [TestMethod()]
-    [ExpectedException(typeof(ArgumentNullException))]
-    public void CsvPropertyTest11() => _ = new IndexProperty<string?>(null!, 17, StringConverter.CreateNullable());
+    //[ExpectedException(typeof(ArgumentNullException))]
+    public void CsvPropertyTest11() => _ = Assert.ThrowsExactly<ArgumentNullException>(
+            () => _ = new IndexProperty<string?>(null!, 17, StringConverter.CreateNullable()));
 
     [TestMethod()]
-    [ExpectedException(typeof(ArgumentNullException))]
-    public void CsvPropertyTest12() => _ = new IndexProperty<string?>("Prop", 17, null!);
+    //[ExpectedException(typeof(ArgumentNullException))]
+    public void CsvPropertyTest12() => _ = Assert.ThrowsExactly<ArgumentNullException>(
+            () => _ = new IndexProperty<string?>("Prop", 17, null!));
 
     [TestMethod()]
-    [ExpectedException(typeof(ArgumentException))]
-    public void CsvPropertyTest13() => _ = new IndexProperty<string?>("Ähh", 17, StringConverter.CreateNullable());
+    //[ExpectedException(typeof(ArgumentException))]
+    public void CsvPropertyTest13() => _ = Assert.ThrowsExactly<ArgumentException>(
+            () => _ = new IndexProperty<string?>("Ähh", 17, StringConverter.CreateNullable()));
 
 
     [TestMethod]
