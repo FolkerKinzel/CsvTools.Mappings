@@ -35,7 +35,7 @@ public class IEnumerableConverterTests
 
         IEnumerable<int> arr2 = dynWrapper.TestProp;
 
-        CollectionAssert.AreEqual(arr1.ToArray(), arr2.ToArray());
+        Assert.AreSequenceEqual(arr1, arr2);
     }
 
     [TestMethod()]
@@ -67,9 +67,9 @@ public class IEnumerableConverterTests
         Assert.IsTrue(conv.AcceptsNull);
         string? s = conv.ConvertToString(list);
 
-        var result = (IEnumerable<int?>?)conv.Parse(s.AsSpan());
+        IEnumerable<int?>? result = conv.Parse(s.AsSpan());
         Assert.IsNotNull(result);
-        CollectionAssert.AreEqual(list, result!.ToList());
+        Assert.AreSequenceEqual(list, result);
     }
 
     [TestMethod]

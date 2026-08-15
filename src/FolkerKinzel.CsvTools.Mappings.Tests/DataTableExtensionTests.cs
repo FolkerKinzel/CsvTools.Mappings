@@ -34,8 +34,8 @@ public class DataTableExtensionTests
 
         table.ReadCsv(filePath, mapping);
 
-        CollectionAssert.AreEqual(new object[] { 7, -1 }, table.Rows[0].ItemArray);
-        CollectionAssert.AreEqual(new object[] { 42, 4711 }, table.Rows[1].ItemArray);
+        Assert.AreSequenceEqual([7, -1], table.Rows[0].ItemArray);
+        Assert.AreSequenceEqual([42, 4711], table.Rows[1].ItemArray);
     }
 
     [TestMethod]
@@ -60,8 +60,8 @@ public class DataTableExtensionTests
 
         table.ReadCsvAnalyzed(filePath, mapping);
 
-        CollectionAssert.AreEqual(new object[] { 7, -1 }, table.Rows[0].ItemArray);
-        CollectionAssert.AreEqual(new object[] { 42, 4711 }, table.Rows[1].ItemArray);
+        Assert.AreSequenceEqual([7, -1], table.Rows[0].ItemArray);
+        Assert.AreSequenceEqual([42, 4711], table.Rows[1].ItemArray);
     }
 
     [TestMethod]
@@ -91,8 +91,8 @@ public class DataTableExtensionTests
         using var csvReader = new CsvReader(stringReader);
         table.ReadCsv(csvReader, mapping);
 
-        CollectionAssert.AreEqual(new object[] { 7, -1 }, table.Rows[0].ItemArray);
-        CollectionAssert.AreEqual(new object[] { 42, 4711 }, table.Rows[1].ItemArray);
+        Assert.AreSequenceEqual([7, -1], table.Rows[0].ItemArray);
+        Assert.AreSequenceEqual([42, 4711], table.Rows[1].ItemArray);
     }
 
     [TestMethod]

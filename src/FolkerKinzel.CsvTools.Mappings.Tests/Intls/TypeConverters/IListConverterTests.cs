@@ -45,6 +45,6 @@ public class IListConverterTests
         TypeConverter<IList<int>?> conv = new Int32Converter().ToIListConverter("::", false);
         Assert.IsTrue(conv.TryParse("1::2::3".AsSpan(), out IList<int>? result));
         Assert.IsNotNull(result);
-        CollectionAssert.AreEqual(new int[] { 1, 2, 3 }, result.ToArray());
+        Assert.AreSequenceEqual([1, 2, 3], result);
     }
 }

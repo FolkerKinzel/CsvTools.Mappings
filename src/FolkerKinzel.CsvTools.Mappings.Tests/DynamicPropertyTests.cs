@@ -75,7 +75,7 @@ public class DynamicPropertyTests
     public void ColumnNameTests1()
     {
         var conv = new Int32Converter();
-        var mapping = CsvMappingBuilder
+        CsvMapping mapping = CsvMappingBuilder
             .Create()
             .AddProperty("Prop1", conv)
             .AddProperty("Prop2", 1, conv)
@@ -83,8 +83,8 @@ public class DynamicPropertyTests
 
         foreach (DynamicProperty property in mapping)
         {
-            Assert.AreEqual(0, property.CsvColumnIndexes.Count());
-            Assert.AreEqual(0, property.CsvColumnNames.Count());
+            Assert.IsEmpty(property.CsvColumnIndexes);
+            Assert.IsEmpty(property.CsvColumnNames);
         }
     }
 }

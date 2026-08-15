@@ -55,7 +55,7 @@ public class Base64ConverterTests
 
         byte[]? bytes2 = (byte[]?)conv.Parse(s.AsSpan());
 
-        CollectionAssert.AreEqual(bytes, bytes2);
+        Assert.AreSequenceEqual(bytes, bytes2);
     }
 
     [TestMethod]

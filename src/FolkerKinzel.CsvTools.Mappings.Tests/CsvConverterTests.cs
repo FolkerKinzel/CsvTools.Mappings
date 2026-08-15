@@ -31,7 +31,7 @@ public class CsvConverterTests
                                                   options: CsvOpts.Default | CsvOpts.DisableCaching);
         (int A, int B)[] results = [.. tupleReader];
 
-        CollectionAssert.AreEqual(new (int A, int B)[] { (1, 2), (3, 4) }, results);
+        Assert.AreSequenceEqual(new (int A, int B)[] { (1, 2), (3, 4) }, results);
     }
 
     [TestMethod]
@@ -56,7 +56,7 @@ public class CsvConverterTests
                                                 (results[1]["A"].AsITypedProperty<int>().Value, results[1]["B"].AsITypedProperty<int>().Value)
                                               };
 
-        CollectionAssert.AreEqual(new (int A, int B)[] { (1, 2), (3, 4) }, resultVals);
+        Assert.AreSequenceEqual(new (int A, int B)[] { (1, 2), (3, 4) }, resultVals);
     }
 
     [TestMethod]
@@ -92,7 +92,7 @@ public class CsvConverterTests
 
         (int A, int B)[] results = CsvConverter.Parse<(int A, int B)>(csv, mapping, dyn => (dyn.A, dyn.B), isHeaderPresent: false);
 
-        CollectionAssert.AreEqual(values, results);
+        Assert.AreSequenceEqual(values, results);
     }
 
 
@@ -111,6 +111,6 @@ public class CsvConverterTests
         using CsvReader<(int A, int B)> reader = CsvConverter.OpenRead<(int A, int B)>(filePath, mapping, dyn => (dyn.A, dyn.B), isHeaderPresent: false);
         (int A, int B)[] results = [.. reader];
 
-        CollectionAssert.AreEqual(values, results);
+        Assert.AreSequenceEqual(values, results);
     }
 }

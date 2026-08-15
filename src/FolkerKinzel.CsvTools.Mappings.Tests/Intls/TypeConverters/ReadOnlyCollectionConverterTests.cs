@@ -44,7 +44,7 @@ public class ReadOnlyCollectionConverterTests
         TypeConverter<ReadOnlyCollection<int>?> conv = new Int32Converter().ToReadOnlyCollectionConverter("::", false);
         Assert.IsTrue(conv.TryParse("1::2::3".AsSpan(), out ReadOnlyCollection<int>? result));
         Assert.IsNotNull(result);
-        CollectionAssert.AreEqual(new int[] { 1, 2, 3 }, result.ToArray());
+        Assert.AreSequenceEqual([1, 2, 3], result);
     }
 }
 

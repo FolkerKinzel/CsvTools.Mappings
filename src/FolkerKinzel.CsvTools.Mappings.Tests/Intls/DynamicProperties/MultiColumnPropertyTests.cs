@@ -82,7 +82,7 @@ public class MultiColumnPropertyTests
         string csv = stringWriter.ToString();
 
         int?[] results = CsvConverter.Parse<int?>(csv, mappping, dyn => dyn.Sum);
-        CollectionAssert.AreEqual(sums, results);
+        Assert.AreSequenceEqual(sums, results);
     }
 
     [TestMethod]
@@ -104,8 +104,8 @@ public class MultiColumnPropertyTests
         mapping.Record = writer.Record;
         mapping["Sum"].Value = null;
 
-        CollectionAssert.AreEqual(new int[] { 0, 1 }, mapping["Sum"].CsvColumnIndexes.ToArray());
-        CollectionAssert.AreEqual(new string[] { "A", "B" }, mapping["Sum"].CsvColumnNames.ToArray());
+        Assert.AreSequenceEqual([0, 1], mapping["Sum"].CsvColumnIndexes);
+        Assert.AreSequenceEqual(["A", "B"], mapping["Sum"].CsvColumnNames);
 
         Assert.IsNull(sumConverter.Mapping["A"].Value);
         Assert.IsNull(sumConverter.Mapping["B"].Value);
@@ -147,8 +147,8 @@ public class MultiColumnPropertyTests
 
         sumProp.Value = null;
 
-        CollectionAssert.AreEqual(new int[] { 0, 1 }, mapping["Sum"].CsvColumnIndexes.ToArray());
-        CollectionAssert.AreEqual(new string[] { "A", "B" }, mapping["Sum"].CsvColumnNames.ToArray());
+        Assert.AreSequenceEqual([0, 1], mapping["Sum"].CsvColumnIndexes);
+        Assert.AreSequenceEqual(["A", "B"], mapping["Sum"].CsvColumnNames);
 
         Assert.IsNull(aProp.Value);
         Assert.IsNull(bProp.Value);

@@ -43,7 +43,7 @@ public class ArrayConverterTests
         TypeConverter<int[]?> conv = new Int32Converter().ToArrayConverter("::", false);
         Assert.IsTrue(conv.TryParse("1::2::3".AsSpan(), out int[]? result));
         Assert.IsNotNull(result);
-        CollectionAssert.AreEqual(new int[] { 1, 2, 3 }, result);
+        Assert.AreSequenceEqual([1, 2, 3], result);
     }
 }
 
