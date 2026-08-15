@@ -1,11 +1,9 @@
-﻿using System;
+﻿using FolkerKinzel.CsvTools.Mappings.Intls.DynamicProperties;
 using System.Security.Cryptography;
-using FolkerKinzel.CsvTools.Mappings.Intls.DynamicProperties;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace FolkerKinzel.CsvTools.Mappings.TypeConverters.Tests;
 
-[TestClass()]
+[TestClass]
 public class Base64ConverterTests
 {
     [TestMethod()]
@@ -20,7 +18,6 @@ public class Base64ConverterTests
     }
 
     [TestMethod]
-    //[ExpectedException(typeof(FormatException))]
     public void ParseTest2()
     {
         TypeConverter<byte[]?> conv = Base64Converter.CreateNullable();
@@ -59,7 +56,6 @@ public class Base64ConverterTests
     }
 
     [TestMethod]
-    //[ExpectedException(typeof(InvalidCastException))]
     public void InvalidCastTest() => _ = Assert.ThrowsExactly<InvalidCastException>(
             () => new IndexProperty<byte[]?>("prop", 0, Base64Converter.CreateNullable()).Value = 4711);
 
@@ -82,5 +78,4 @@ public class Base64ConverterTests
         Assert.IsNotNull(conv);
         Assert.IsNull(conv.DefaultValue);
     }
-
 }

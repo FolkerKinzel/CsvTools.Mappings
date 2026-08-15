@@ -28,7 +28,6 @@ public class SingleConverterTests
     [DataRow("D")]
     //[DataRow("R")]
     [DataRow("X")]
-    //[ExpectedException(typeof(ArgumentException))]
     public void ValidateFormatTest(string? format) => _ = Assert.ThrowsExactly<ArgumentException>(
             () => new SingleConverter(format: format));
 }

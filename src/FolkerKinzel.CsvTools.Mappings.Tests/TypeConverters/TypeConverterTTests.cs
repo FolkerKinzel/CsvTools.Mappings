@@ -1,6 +1,4 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
-
-namespace FolkerKinzel.CsvTools.Mappings.TypeConverters.Tests;
+﻿namespace FolkerKinzel.CsvTools.Mappings.TypeConverters.Tests;
 
 [TestClass]
 public class TypeConverterTTests
@@ -23,7 +21,6 @@ public class TypeConverterTTests
     }
 
     [TestMethod]
-    //[ExpectedException(typeof(FormatException))]
     public void ParseTest3()
     {
         var conv = new Int32Converter();
@@ -32,7 +29,6 @@ public class TypeConverterTTests
     }
 
     [TestMethod]
-    //[ExpectedException(typeof(FormatException))]
     public void ParseTest4()
     {
         var conv = new Int32Converter();

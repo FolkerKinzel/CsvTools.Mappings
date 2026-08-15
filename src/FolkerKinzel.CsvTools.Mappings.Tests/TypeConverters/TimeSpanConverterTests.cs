@@ -1,15 +1,13 @@
-﻿using System;
-using System.Globalization;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+﻿using System.Globalization;
 
 namespace FolkerKinzel.CsvTools.Mappings.TypeConverters.Tests;
 
-[TestClass()]
+[TestClass]
 public class TimeSpanConverterTests
 {
-    private readonly TimeSpanConverter _conv = new ();
+    private readonly TimeSpanConverter _conv = new();
 
-    [TestMethod()]
+    [TestMethod]
     public void TimeSpanConverterTest1()
     {
         Assert.IsNotNull(_conv);
@@ -20,14 +18,14 @@ public class TimeSpanConverterTests
         Assert.AreEqual(TimeSpanStyles.None, _conv.Styles);
     }
 
-    [TestMethod()]
+    [TestMethod]
     public void TimeSpanConverterTest2()
     {
         var conv = new TimeSpanConverter(format: "");
         Assert.IsNotNull(conv);
     }
 
-    [TestMethod()]
+    [TestMethod]
     public void TimeSpanConverterTest5()
     {
         var conv = new TimeSpanConverter(format: "G");
@@ -36,19 +34,17 @@ public class TimeSpanConverterTests
     }
 
     [TestMethod]
-    //[ExpectedException(typeof(ArgumentNullException))]
     public void TimeSpanConverterTest6() => _ = Assert.ThrowsExactly<ArgumentNullException>(
             () => _ = new TimeSpanConverter(format: null!, parseExact: true));
 
     [TestMethod]
-    //[ExpectedException(typeof(ArgumentOutOfRangeException))]
     public void TimeSpanConverterTest7() => _ = Assert.ThrowsExactly<ArgumentOutOfRangeException>(
             () => _ = new TimeSpanConverter(parseExact: true, styles: (TimeSpanStyles)4711));
 
     [TestMethod]
     public void TimeSpanConverterTest8() => _ = new TimeSpanConverter(parseExact: true, styles: TimeSpanStyles.AssumeNegative);
 
-    [TestMethod()]
+    [TestMethod]
     public void Roundtrip1()
     {
         TimeSpan now = DateTime.UtcNow.TimeOfDay;
@@ -62,7 +58,7 @@ public class TimeSpanConverterTests
         Assert.AreEqual(now, now2);
     }
 
-    [TestMethod()]
+    [TestMethod]
     public void Roundtrip2()
     {
         TimeSpan now = DateTime.UtcNow.TimeOfDay;
@@ -79,7 +75,6 @@ public class TimeSpanConverterTests
     }
 
     [TestMethod]
-    //[ExpectedException(typeof(ArgumentNullException))]
     public void FormatNullTest1() => _ = Assert.ThrowsExactly<ArgumentNullException>(
             () => _ = new TimeSpanConverter(format: null, parseExact: true));
 

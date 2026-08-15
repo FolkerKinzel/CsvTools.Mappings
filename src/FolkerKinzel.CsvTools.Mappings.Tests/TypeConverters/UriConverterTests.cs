@@ -32,17 +32,14 @@ public class UriConverterTests
     }
 
     [TestMethod]
-    //[ExpectedException(typeof(ArgumentNullException))]
     public void CreateNonNullableTest3() => _ = Assert.ThrowsExactly<ArgumentNullException>(
             () => UriConverter.CreateNonNullable(null!));
 
     [TestMethod]
-    //[ExpectedException(typeof(ArgumentException))]
     public void CreateNonNullableTest4() => _ = Assert.ThrowsExactly<ArgumentException>(
             () => UriConverter.CreateNonNullable(new Uri("http://folker.com/", UriKind.Absolute), UriKind.Relative));
 
     [TestMethod]
-    //[ExpectedException(typeof(ArgumentException))]
     public void CreateNonNullableTest5() => _ = Assert.ThrowsExactly<ArgumentException>(
             () => UriConverter.CreateNonNullable(new Uri("../relative.htm", UriKind.Relative), UriKind.Absolute));
 

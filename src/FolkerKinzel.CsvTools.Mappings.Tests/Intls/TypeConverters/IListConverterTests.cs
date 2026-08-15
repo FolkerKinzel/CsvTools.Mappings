@@ -1,10 +1,8 @@
 ﻿using FolkerKinzel.CsvTools.Mappings.TypeConverters;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-using System.Collections.ObjectModel;
 
 namespace FolkerKinzel.CsvTools.Mappings.Intls.TypeConverters.Tests;
 
-[TestClass()]
+[TestClass]
 public class IListConverterTests
 {
     [TestMethod]
@@ -26,7 +24,6 @@ public class IListConverterTests
     }
 
     [TestMethod]
-    //[ExpectedException(typeof(ArgumentNullException))]
     public void IListConverterTest3() => _ = Assert.ThrowsExactly<ArgumentNullException>(
             () => _ = ((Int32Converter?)null)!.ToIListConverter("::"));
 

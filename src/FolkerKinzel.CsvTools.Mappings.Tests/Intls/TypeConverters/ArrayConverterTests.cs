@@ -2,7 +2,7 @@
 
 namespace FolkerKinzel.CsvTools.Mappings.Intls.TypeConverters.Tests;
 
-[TestClass()]
+[TestClass]
 public class ArrayConverterTests
 {
     [TestMethod]
@@ -24,7 +24,6 @@ public class ArrayConverterTests
     }
 
     [TestMethod]
-    //[ExpectedException(typeof(ArgumentNullException))]
     public void ArrayConverterTest3() => _ = Assert.ThrowsExactly<ArgumentNullException>(
             () => _ = ((Int32Converter?)null)!.ToArrayConverter("::"));
 

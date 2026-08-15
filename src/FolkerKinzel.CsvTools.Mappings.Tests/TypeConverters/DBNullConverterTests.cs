@@ -1,6 +1,4 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
-
-namespace FolkerKinzel.CsvTools.Mappings.TypeConverters.Tests;
+﻿namespace FolkerKinzel.CsvTools.Mappings.TypeConverters.Tests;
 
 [TestClass]
 public class DBNullConverterTests
@@ -24,12 +22,10 @@ public class DBNullConverterTests
     }
 
     [TestMethod]
-    //[ExpectedException(typeof(ArgumentException))]
     public void DBNullConverterTest() => _ = Assert.ThrowsExactly<ArgumentException>(
             () => _ = new Int32Converter().ToDBNullConverter());
 
     [TestMethod]
-    //[ExpectedException(typeof(ArgumentNullException))]
     public void DBNullConverterTest3()
     {
         TypeConverter<int>? conv1 = null;

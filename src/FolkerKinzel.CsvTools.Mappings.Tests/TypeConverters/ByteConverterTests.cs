@@ -1,5 +1,4 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
-using System.Globalization;
+﻿using System.Globalization;
 
 namespace FolkerKinzel.CsvTools.Mappings.TypeConverters.Tests;
 
@@ -26,7 +25,6 @@ public class ByteConverterTests
     }
 
     [TestMethod]
-    //[ExpectedException(typeof(ArgumentException))]
     public void ValidateFormatTest() => _ = Assert.ThrowsExactly<ArgumentException>(
             () => new ByteConverter(format: "R"));
 

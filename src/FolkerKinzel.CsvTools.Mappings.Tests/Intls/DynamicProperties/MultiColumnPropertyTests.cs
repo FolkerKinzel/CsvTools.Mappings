@@ -1,6 +1,4 @@
 ﻿using FolkerKinzel.CsvTools.Mappings.TypeConverters;
-using FolkerKinzel.CsvTools.Mappings.Intls.Extensions;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace FolkerKinzel.CsvTools.Mappings.Intls.DynamicProperties.Tests;
 
@@ -114,9 +112,6 @@ public class MultiColumnPropertyTests
 
         Assert.AreEqual(44, sumConverter.Mapping["A"].Value);
         Assert.AreEqual(-2, sumConverter.Mapping["B"].Value);
-
-        //Assert.AreEqual(3, mapping.Count);
-        //Assert.AreEqual(0, mapping.Count);
     }
 
     [TestMethod]
@@ -170,7 +165,6 @@ public class MultiColumnPropertyTests
     }
 
     [TestMethod]
-    //[ExpectedException(typeof(InvalidOperationException))]
     public void ValueTest1()
     {
         var conv = new SumConverter(CsvMappingBuilder.Create());
@@ -180,7 +174,6 @@ public class MultiColumnPropertyTests
     }
 
     [TestMethod]
-    //[ExpectedException(typeof(InvalidOperationException))]
     public void ValueTest2()
     {
         var conv = new SumConverter(CsvMappingBuilder.Create());
@@ -190,7 +183,6 @@ public class MultiColumnPropertyTests
     }
 
     [TestMethod]
-    //[ExpectedException(typeof(InvalidOperationException))]
     public void ValueTest3()
     {
         var conv = new SumConverter(CsvMappingBuilder.Create());

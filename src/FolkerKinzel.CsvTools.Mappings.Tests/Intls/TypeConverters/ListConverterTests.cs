@@ -24,7 +24,6 @@ public class ListConverterTests
     }
 
     [TestMethod]
-    //[ExpectedException(typeof(ArgumentNullException))]
     public void ListConverterTest3() => _ = Assert.ThrowsExactly<ArgumentNullException>(
             () => _ = ((Int32Converter?)null)!.ToListConverter("::"));
 

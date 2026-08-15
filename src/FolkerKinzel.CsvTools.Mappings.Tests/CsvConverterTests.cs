@@ -1,6 +1,4 @@
-﻿using FolkerKinzel.CsvTools.Mappings.Intls;
-using FolkerKinzel.CsvTools.Mappings.TypeConverters;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+﻿using FolkerKinzel.CsvTools.Mappings.TypeConverters;
 using System.Diagnostics.CodeAnalysis;
 
 namespace FolkerKinzel.CsvTools.Mappings.Tests;
@@ -60,7 +58,6 @@ public class CsvConverterTests
     }
 
     [TestMethod]
-    //[ExpectedException(typeof(ArgumentNullException))]
     public void OpenReadTest3()
     {
         using var stringReader = new StringReader("a,b,c");
@@ -71,7 +68,6 @@ public class CsvConverterTests
     }
 
     [TestMethod]
-    //[ExpectedException(typeof(ArgumentNullException))]
     public void WriteTest1()
     {
         using var stringWriter = new StringWriter();

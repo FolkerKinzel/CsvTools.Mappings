@@ -3,7 +3,7 @@ using System.Collections.ObjectModel;
 
 namespace FolkerKinzel.CsvTools.Mappings.Intls.TypeConverters.Tests;
 
-[TestClass()]
+[TestClass]
 public class ReadOnlyCollectionConverterTests
 {
     [TestMethod]
@@ -25,7 +25,6 @@ public class ReadOnlyCollectionConverterTests
     }
 
     [TestMethod]
-    //[ExpectedException(typeof(ArgumentNullException))]
     public void ReadOnlyCollectionConverterTest3() => _ = Assert.ThrowsExactly<ArgumentNullException>(
             () => _ = ((Int32Converter?)null)!.ToReadOnlyCollectionConverter("::"));
 

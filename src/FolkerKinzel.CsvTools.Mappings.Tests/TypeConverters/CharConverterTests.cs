@@ -39,8 +39,6 @@ public class CharConverterTests
     }
 
     [TestMethod]
-    //[ExpectedException(typeof(ArgumentException))]
     public void ValidateFormatTest() => _ = Assert.ThrowsExactly<ArgumentException>(
             () => new ByteConverter(format: "R"));
-    
 }

@@ -1,5 +1,4 @@
 ﻿using FolkerKinzel.CsvTools.Mappings.TypeConverters;
-using System;
 using System.Data;
 
 namespace FolkerKinzel.CsvTools.Mappings.Tests;
@@ -96,7 +95,6 @@ public class DataTableExtensionTests
     }
 
     [TestMethod]
-    //[ExpectedException(typeof(ArgumentException))]
     public void ReadWithWrongMappingTest1()
     {
         var converter = new Int32Converter();
@@ -117,7 +115,6 @@ public class DataTableExtensionTests
     }
 
     [TestMethod]
-    //[ExpectedException(typeof(ArgumentException))]
     public void WriteWithWrongMappingTest1()
     {
         var converter = new Int32Converter();

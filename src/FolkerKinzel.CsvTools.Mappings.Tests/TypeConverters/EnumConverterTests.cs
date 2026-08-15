@@ -2,40 +2,31 @@
 
 namespace FolkerKinzel.CsvTools.Mappings.TypeConverters.Tests;
 
-[TestClass()]
+[TestClass]
 public class EnumConverterTests
 {
-    [TestMethod()]
+    [TestMethod]
     public void EnumConverterTest1()
     {
         var conv = new EnumConverter<TypeCode>();
         Assert.IsNotNull(conv);
     }
 
-    //[TestMethod()]
-    //public void EnumConverterTest2()
-    //{
-    //    ICsvTypeConverter2 conv = CsvConverterFactory2.CreateEnumConverter<CsvTypeCode>();
-    //    Assert.IsInstanceOfType(conv, typeof(EnumConverter2<CsvTypeCode>));
-    //}
-
-    [TestMethod()]
-    //[ExpectedException(typeof(ArgumentException))]
+    [TestMethod]
     public void EnumConverterTest3()
     {
         _ = Assert.ThrowsExactly<ArgumentException>(
             () => _ = new EnumConverter<TypeCode>(format: "bla"));
     }
 
-    [TestMethod()]
+    [TestMethod]
     public void EnumConverterTest4()
     {
         var conv = new EnumConverter<TypeCode>(format: "F");
         Assert.IsInstanceOfType<EnumConverter<TypeCode>>(conv);
     }
 
-    [TestMethod()]
-    //[ExpectedException(typeof(InvalidCastException))]
+    [TestMethod]
     public void EnumConverterTest5()
         => _ = Assert.ThrowsExactly<InvalidCastException>(
             () => new ColumnNameProperty<DayOfWeek>("prop",
@@ -108,7 +99,6 @@ public class EnumConverterTests
     }
 
     [TestMethod]
-    //[ExpectedException(typeof(FormatException))]
     public void RoundtripTest5()
     {
         var conv = new EnumConverter<TypeCode>(ignoreCase: false);
@@ -120,7 +110,6 @@ public class EnumConverterTests
     }
 
     [TestMethod]
-    //[ExpectedException(typeof(FormatException))]
     public void RoundtripTest6()
     {
         TypeCode val = TypeCode.DateTime;

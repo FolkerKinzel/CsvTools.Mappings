@@ -2,7 +2,7 @@
 
 namespace FolkerKinzel.CsvTools.Mappings.TypeConverters.Tests;
 
-[TestClass()]
+[TestClass]
 public class TimeOnlyConverterTests
 {
     private readonly TimeOnlyConverter _conv = new();
@@ -22,7 +22,6 @@ public class TimeOnlyConverterTests
     public void TimeOnlyConverterTest2() => _ = new TimeOnlyConverter(format: null);
 
     [TestMethod]
-    //[ExpectedException(typeof(ArgumentOutOfRangeException))]
     public void TimeOnlyConverterTest3() => _ = Assert.ThrowsExactly<ArgumentOutOfRangeException>(
             () => _ = new TimeOnlyConverter(styles: DateTimeStyles.AdjustToUniversal));
 

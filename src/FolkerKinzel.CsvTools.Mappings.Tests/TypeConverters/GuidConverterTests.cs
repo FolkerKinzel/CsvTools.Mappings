@@ -1,21 +1,18 @@
-﻿using System;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+﻿namespace FolkerKinzel.CsvTools.Mappings.TypeConverters.Tests;
 
-namespace FolkerKinzel.CsvTools.Mappings.TypeConverters.Tests;
-
-[TestClass()]
+[TestClass]
 public class GuidConverterTests
 {
     private readonly GuidConverter _conv = new();
 
-    [TestMethod()]
+    [TestMethod]
     public void GuidConverterTest1()
     {
         Assert.IsNotNull(_conv);
         Assert.IsFalse(_conv.AcceptsNull);
     }
 
-    [TestMethod()]
+    [TestMethod]
     [DataRow(null)]
     [DataRow("")]
     public void GuidConverterTest2(string? format)
@@ -24,20 +21,18 @@ public class GuidConverterTests
         Assert.IsNotNull(conv);
     }
 
-    [TestMethod()]
-    //[ExpectedException(typeof(ArgumentException))]
+    [TestMethod]
     public void GuidConverterTest4() => _ = Assert.ThrowsExactly<ArgumentException>(
             () => _ = new GuidConverter("bla"));
 
-
-    [TestMethod()]
+    [TestMethod]
     public void GuidConverterTest5()
     {
         var conv = new GuidConverter("B");
         Assert.IsNotNull(conv);
     }
 
-    [TestMethod()]
+    [TestMethod]
     public void Roundtrip1()
     {
         var guid = Guid.NewGuid();
@@ -51,7 +46,7 @@ public class GuidConverterTests
         Assert.AreEqual(guid, now2);
     }
 
-    [TestMethod()]
+    [TestMethod]
     public void Roundtrip2()
     {
         var guid = Guid.NewGuid();

@@ -14,7 +14,6 @@ public class DynamicPropertyExtensionTests
     }
 
     [TestMethod]
-    //[ExpectedException(typeof(InvalidCastException))]
     public void AsITypedPropertyTest2()
     {
         DynamicProperty prop = new IndexProperty<string?>("name", 0, StringConverter.CreateNullable());

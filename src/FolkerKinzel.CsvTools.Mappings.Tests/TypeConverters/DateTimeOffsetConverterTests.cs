@@ -1,10 +1,8 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
-using System;
-using System.Globalization;
+﻿using System.Globalization;
 
 namespace FolkerKinzel.CsvTools.Mappings.TypeConverters.Tests;
 
-[TestClass()]
+[TestClass]
 public class DateTimeOffsetConverterTests
 {
     private readonly DateTimeOffsetConverter _conv = new();
@@ -34,15 +32,6 @@ public class DateTimeOffsetConverterTests
         Assert.IsNotNull(conv);
     }
 
-    //[TestMethod()]
-    //[ExpectedException(typeof(ArgumentException))]
-    //public void DateTimeOffsetConverterTest4() => _ = new DateTimeOffsetConverter(format: "", parseExact: true);
-
-    //[TestMethod()]
-    //[ExpectedException(typeof(ArgumentException))]
-    //public void DateTimeOffsetConverterTest5()
-    //    => _ = new DateTimeOffsetConverter(format: "Ä");
-
     [TestMethod()]
     public void DateTimeOffsetConverterTest6()
     {
@@ -51,17 +40,14 @@ public class DateTimeOffsetConverterTests
     }
 
     [TestMethod]
-    //[ExpectedException(typeof(ArgumentNullException))]
     public void DateTimeOffsetConverterTest7() => _ = Assert.ThrowsExactly<ArgumentNullException>(
             () => _ = new DateTimeOffsetConverter(format: null, parseExact: true));
 
     [TestMethod]
-    //[ExpectedException(typeof(ArgumentOutOfRangeException))]
     public void DateTimeOffsetConverterTest8() => _ = Assert.ThrowsExactly<ArgumentOutOfRangeException>(
             () => _ = new DateTimeOffsetConverter(styles: DateTimeStyles.NoCurrentDateDefault));
 
     [TestMethod]
-    //[ExpectedException(typeof(ArgumentOutOfRangeException))]
     public void DateTimeOffsetConverterTest9() => _ = Assert.ThrowsExactly<ArgumentOutOfRangeException>(
             () => _ = new DateTimeOffsetConverter(styles: DateTimeStyles.AssumeUniversal | DateTimeStyles.AssumeLocal));
 
@@ -88,8 +74,7 @@ public class DateTimeOffsetConverterTests
         Assert.AreEqual(now, now2);
     }
 
-
-    [TestMethod()]
+    [TestMethod]
     public void Roundtrip2()
     {
         DateTime tmp = DateTime.UtcNow;
@@ -107,11 +92,10 @@ public class DateTimeOffsetConverterTests
     }
 
     [TestMethod]
-    //[ExpectedException(typeof(ArgumentNullException))]
     public void FormatNullTest1() => _ = Assert.ThrowsExactly<ArgumentNullException>(
             () => new DateTimeOffsetConverter(format: null, parseExact: true));
 
-    
+
     [TestMethod]
     public void ParseExactTest1()
     {

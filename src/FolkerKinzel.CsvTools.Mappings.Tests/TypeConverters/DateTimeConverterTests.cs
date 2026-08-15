@@ -1,18 +1,13 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
-using System;
-using System.Collections.Generic;
-using System.Text;
-using System.Globalization;
-using System.Text.RegularExpressions;
+﻿using System.Globalization;
 
 namespace FolkerKinzel.CsvTools.Mappings.TypeConverters.Tests;
 
-[TestClass()]
+[TestClass]
 public class DateTimeConverterTests
 {
     private readonly DateTimeConverter _conv = new();
 
-    [TestMethod()]
+    [TestMethod]
     public void DateTimeConverterTest1()
     {
         Assert.IsNotNull(_conv);
@@ -23,7 +18,7 @@ public class DateTimeConverterTests
     [TestMethod]
     public void DateTimeConverterTest7() => _ = new DateTimeConverter(format: null);
 
-    [TestMethod()]
+    [TestMethod]
     public void Roundtrip1()
     {
         var now = new DateTime(2021, 3, 1, 17, 25, 38, DateTimeKind.Unspecified);
@@ -37,7 +32,7 @@ public class DateTimeConverterTests
         Assert.AreEqual(now, now2);
     }
 
-    [TestMethod()]
+    [TestMethod]
     public void Roundtrip2()
     {
         DateTime now = DateTime.UtcNow;
@@ -55,7 +50,7 @@ public class DateTimeConverterTests
         Assert.AreEqual(now, now2);
     }
 
-    [TestMethod()]
+    [TestMethod]
     [DataRow("1974-02-16")]
     [DataRow("1974/02/16")]
     public void ParseTest(string s)
@@ -68,7 +63,6 @@ public class DateTimeConverterTests
     }
 
     [TestMethod]
-    //[ExpectedException(typeof(ArgumentNullException))]
     public void FormatNullTest1() => _ = Assert.ThrowsExactly<ArgumentNullException>(
             () => new DateTimeConverter(format: null, parseExact: true));
 

@@ -1,14 +1,12 @@
-﻿using FolkerKinzel.CsvTools.Mappings.TypeConverters.Interfaces;
-using FolkerKinzel.CsvTools.Mappings.Intls.DynamicProperties;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-using System;
+﻿using FolkerKinzel.CsvTools.Mappings.Intls.DynamicProperties;
+using FolkerKinzel.CsvTools.Mappings.TypeConverters.Interfaces;
 
 namespace FolkerKinzel.CsvTools.Mappings.TypeConverters.Tests;
 
-[TestClass()]
+[TestClass]
 public class StringConverterTests
 {
-    [TestMethod()]
+    [TestMethod]
     public void StringConverterTest()
     {
         TypeConverter<string> conv = StringConverter.CreateNonNullable();
@@ -18,7 +16,7 @@ public class StringConverterTests
         Assert.IsTrue(conv.AcceptsNull);
     }
 
-    [TestMethod()]
+    [TestMethod]
     public void ParseTest()
     {
         TypeConverter<string?> conv = StringConverter.CreateNullable();
@@ -33,10 +31,9 @@ public class StringConverterTests
         const string test = "Test";
 
         Assert.AreEqual(test, conv.Parse(test.AsSpan()));
-
     }
 
-    [TestMethod()]
+    [TestMethod]
     public void ConvertToStringTest()
     {
         TypeConverter<object> conv = StringConverter.CreateNullable().ToDBNullConverter();
@@ -50,19 +47,17 @@ public class StringConverterTests
         Assert.AreEqual(test, conv.ConvertToString(test));
     }
 
-    //[ExpectedException(typeof(InvalidCastException))]
-    [TestMethod()]
+    [TestMethod]
     public void ConvertToStringTest_ThrowOnInvalidType()
     {
         TypeConverter<string> conv = StringConverter.CreateNonNullable();
 
         _ = Assert.ThrowsExactly<InvalidCastException>(
-            () => new IndexProperty<string>("prop", 0,  conv).Value = 4711);
+            () => new IndexProperty<string>("prop", 0, conv).Value = 4711);
     }
 
-    //[ExpectedException(typeof(InvalidCastException))]
-    [TestMethod()]
+    [TestMethod]
     public void ConvertToStringTest_ThrowOnDBNull()
         => _ = Assert.ThrowsExactly<InvalidCastException>(
-            () => new IndexProperty<string?>("prop",0, StringConverter.CreateNullable()).Value = DBNull.Value);
+            () => new IndexProperty<string?>("prop", 0, StringConverter.CreateNullable()).Value = DBNull.Value);
 }

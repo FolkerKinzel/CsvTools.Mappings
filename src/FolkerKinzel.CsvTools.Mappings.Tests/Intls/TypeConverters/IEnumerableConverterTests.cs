@@ -3,10 +3,10 @@ using FolkerKinzel.CsvTools.Mappings.TypeConverters;
 
 namespace FolkerKinzel.CsvTools.Mappings.Intls.TypeConverters.Tests;
 
-[TestClass()]
+[TestClass]
 public class IEnumerableConverterTests
 {
-    [TestMethod()]
+    [TestMethod]
     public void IEnumerableConverterTest1()
     {
         IEnumerable<int> arr1 = [1, 2, 3];
@@ -38,18 +38,15 @@ public class IEnumerableConverterTests
         Assert.AreSequenceEqual(arr1, arr2);
     }
 
-    [TestMethod()]
-    //[ExpectedException(typeof(ArgumentNullException))]
+    [TestMethod]
     public void IEnumerableConverterTest2() => _ = Assert.ThrowsExactly<ArgumentNullException>(
             () => _ = new Int32Converter().ToIEnumerableConverter(null!));
 
     [TestMethod]
-    //[ExpectedException(typeof(ArgumentNullException))]
     public void IEnumerableConverterTest2b() => _ = Assert.ThrowsExactly<ArgumentNullException>(
             () => _ = ((Int32Converter?)null)!.ToIEnumerableConverter("::"));
 
-    [TestMethod()]
-    //[ExpectedException(typeof(ArgumentException))]
+    [TestMethod]
     public void IEnumerableConverterTest3() => _ = Assert.ThrowsExactly<ArgumentException>(
             () => _ = new Int32Converter().ToIEnumerableConverter(""));
 

@@ -1,6 +1,4 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
-using System.Collections;
-using System.Text;
+﻿using System.Collections;
 
 namespace FolkerKinzel.CsvTools.Mappings.Tests;
 
@@ -8,11 +6,10 @@ namespace FolkerKinzel.CsvTools.Mappings.Tests;
 public class CsvReaderTests
 {
     [TestMethod]
-    //[ExpectedException(typeof(NotSupportedException))]
     public void ResetTest()
     {
         using var stringReader = new StringReader("");
-        using CsvReader<dynamic> objectReader = 
+        using CsvReader<dynamic> objectReader =
             CsvConverter.OpenRead(stringReader, CsvMappingBuilder.Create().Build(), dyn => dyn);
         _ = Assert.ThrowsExactly<NotSupportedException>(
             () => ((IEnumerator)objectReader).Reset());

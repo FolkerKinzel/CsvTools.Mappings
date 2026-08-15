@@ -1,7 +1,4 @@
-﻿
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-
-namespace FolkerKinzel.CsvTools.Mappings.TypeConverters.Tests;
+﻿namespace FolkerKinzel.CsvTools.Mappings.TypeConverters.Tests;
 
 [TestClass]
 public class MultiColumnTypeConverterTests
@@ -10,9 +7,9 @@ public class MultiColumnTypeConverterTests
     {
         public override bool AcceptsNull => false;
 
-        public MultiIntConverter(CsvMappingBuilder mapping, bool throwing) 
+        public MultiIntConverter(CsvMappingBuilder mapping, bool throwing)
             : base(mapping, throwing, 0) { }
-        
+
         public MultiIntConverter(MultiIntConverter other) : base(other) { }
 
         public override object Clone() => new MultiIntConverter(this);
@@ -27,12 +24,10 @@ public class MultiColumnTypeConverterTests
     }
 
     [TestMethod]
-    //[ExpectedException(typeof(ArgumentNullException))]
     public void CtorTest() => _ = Assert.ThrowsExactly<ArgumentNullException>(
             () => _ = new MultiIntConverter((CsvMappingBuilder?)null!, false));
 
     [TestMethod]
-    //[ExpectedException(typeof(InvalidCastException))]
     public void ConvertToCsvTest1()
     {
         var conv = new MultiIntConverter(CsvMappingBuilder.Create(), false);
@@ -48,7 +43,6 @@ public class MultiColumnTypeConverterTests
     }
 
     [TestMethod]
-    //[ExpectedException (typeof(FormatException))]
     public void ParseTest2()
     {
         var conv = new MultiIntConverter(CsvMappingBuilder.Create(), true);

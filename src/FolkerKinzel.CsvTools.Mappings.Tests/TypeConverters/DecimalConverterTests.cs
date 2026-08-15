@@ -1,7 +1,4 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
-using System.Globalization;
-
-namespace FolkerKinzel.CsvTools.Mappings.TypeConverters.Tests;
+﻿namespace FolkerKinzel.CsvTools.Mappings.TypeConverters.Tests;
 
 [TestClass]
 public class DecimalConverterTests
@@ -31,7 +28,6 @@ public class DecimalConverterTests
     [DataRow("D")]
     [DataRow("R")]
     [DataRow("X")]
-    //[ExpectedException(typeof(ArgumentException))]
     public void ValidateFormatTest(string? format) => _ = Assert.ThrowsExactly<ArgumentException>(
             () => new DecimalConverter(format: format));
 }

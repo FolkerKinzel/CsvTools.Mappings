@@ -33,7 +33,6 @@ public class Int64ConverterTests
     }
 
     [TestMethod]
-    //[ExpectedException(typeof(ArgumentException))]
     public void ValidateFormatTest() => _ = Assert.ThrowsExactly<ArgumentException>(
             () => new Int64Converter(format: "R"));
 }

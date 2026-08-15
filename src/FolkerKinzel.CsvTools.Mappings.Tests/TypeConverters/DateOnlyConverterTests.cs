@@ -1,9 +1,8 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
-using System.Globalization;
+﻿using System.Globalization;
 
 namespace FolkerKinzel.CsvTools.Mappings.TypeConverters.Tests;
 
-[TestClass()]
+[TestClass]
 public class DateOnlyConverterTests
 {
     private readonly DateOnlyConverter _conv = new();
@@ -23,7 +22,6 @@ public class DateOnlyConverterTests
     public void DateOnlyConverterTest2() => _ = new DateOnlyConverter(format: null);
 
     [TestMethod]
-    //[ExpectedException(typeof(ArgumentNullException))]
     public void FormatNullTest1() => _ = Assert.ThrowsExactly<ArgumentNullException>(
             () => new DateOnlyConverter(format: null, parseExact: true));
 
@@ -49,6 +47,4 @@ public class DateOnlyConverterTests
         Assert.IsTrue(_conv.TryParse(csv.AsSpan(), out DateOnly parsed));
         Assert.AreEqual(dateOnly, parsed);
     }
-
-
 }

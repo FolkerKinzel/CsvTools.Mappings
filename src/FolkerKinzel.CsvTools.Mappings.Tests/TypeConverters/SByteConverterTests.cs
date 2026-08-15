@@ -33,7 +33,6 @@ public class SByteConverterTests
     }
 
     [TestMethod]
-    //[ExpectedException(typeof(ArgumentException))]
     public void ValidateFormatTest() => _ = Assert.ThrowsExactly<ArgumentException>(
             () => new SByteConverter(format: "R"));
 }

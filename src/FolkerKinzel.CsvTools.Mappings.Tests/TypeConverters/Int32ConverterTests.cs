@@ -27,15 +27,7 @@ public class Int32ConverterTests
         Assert.IsNotNull(_conv.ConvertToString(input));
     }
 
-    //[TestMethod]
-    //public void ToHexConverterTest()
-    //{
-    //    var conv = new Int32Converter().ToHexConverter();
-    //    Assert.AreEqual("2A", conv.ConvertToString(42));
-    //    Assert.AreEqual(42, conv.Parse("2A".AsSpan()));
-    //}
-
-    [TestMethod()]
+    [TestMethod]
     public void HexConverterTest1()
     {
         var intConverter = new Int32Converter();
@@ -78,7 +70,6 @@ public class Int32ConverterTests
     }
 
     [TestMethod]
-    //[ExpectedException(typeof(ArgumentException))]
     public void ValidateFormatTest() => _ = Assert.ThrowsExactly<ArgumentException>(
             () => new Int32Converter(format: "R"));
 }

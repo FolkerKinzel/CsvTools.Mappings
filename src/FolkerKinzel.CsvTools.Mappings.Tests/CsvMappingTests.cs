@@ -1,19 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Dynamic;
-using System.Globalization;
+﻿using FolkerKinzel.CsvTools.Mappings.Intls.DynamicProperties;
 using FolkerKinzel.CsvTools.Mappings.TypeConverters;
-using FolkerKinzel.CsvTools.Mappings.Intls.DynamicProperties;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Microsoft.CSharp.RuntimeBinder;
 
 namespace FolkerKinzel.CsvTools.Mappings.Tests;
 
-[TestClass()]
+[TestClass]
 public class CsvMappingTests
 {
-    [TestMethod()]
-    //[ExpectedException(typeof(InvalidOperationException))]
+    [TestMethod]
     public void TrySetMemberTest1()
     {
         CsvMapping mapping = CsvMappingBuilder.Create().Build();
@@ -33,7 +27,6 @@ public class CsvMappingTests
     }
 
     [TestMethod]
-    //[ExpectedException(typeof(RuntimeBinderException))]
     public void TrySetMemberTest2()
     {
         dynamic dyn = new CsvMapping();
@@ -41,8 +34,7 @@ public class CsvMappingTests
             () => dyn.Property = 42);
     }
 
-    [TestMethod()]
-    //[ExpectedException(typeof(InvalidOperationException))]
+    [TestMethod]
     public void TryGetMemberTest()
     {
         CsvMapping wrapper = CsvMappingBuilder.Create().Build();
@@ -62,8 +54,6 @@ public class CsvMappingTests
     }
 
     [TestMethod]
-    //[ExpectedException(typeof(RuntimeBinderException))]
-    //[System.Diagnostics.CodeAnalysis.SuppressMessage("Style", "IDE0059:Unnecessary assignment of a value", Justification = "<Pending>")]
     public void TryGetMemberTest2()
     {
         dynamic dyn = new CsvMapping();
@@ -102,7 +92,7 @@ public class CsvMappingTests
         Assert.AreEqual(prop2Value, s);
     }
 
-    [TestMethod()]
+    [TestMethod]
     public void GetEnumeratorTest1()
     {
         CsvRecord rec = Utility.CreateCsvRecord(3);
@@ -156,7 +146,7 @@ public class CsvMappingTests
         }
     }
 
-    [TestMethod()]
+    [TestMethod]
     public void ContainsTest()
     {
         CsvMapping mapping =
@@ -167,7 +157,7 @@ public class CsvMappingTests
         Assert.IsFalse(mapping.Contains(string.Empty));
     }
 
-    [TestMethod()]
+    [TestMethod]
     public void AddPropertyTest1()
     {
         CsvMapping mapping = CsvMappingBuilder.Create().Build();
@@ -183,8 +173,7 @@ public class CsvMappingTests
         Assert.AreEqual(1, mapping.Count);
     }
 
-    [TestMethod()]
-    //[ExpectedException(typeof(ArgumentException))]
+    [TestMethod]
     public void AddPropertyTest3()
     {
         CsvMapping mapping = CsvMappingBuilder.Create().Build();
@@ -204,7 +193,7 @@ public class CsvMappingTests
             () => mapping.AddProperty(prop2));
     }
 
-    [TestMethod()]
+    [TestMethod]
     public void IndexerTest()
     {
         CsvRecord record = Utility.CreateCsvRecord(2);
@@ -241,7 +230,7 @@ public class CsvMappingTests
         Assert.AreEqual(3, dyn[0].Value);
     }
 
-    [TestMethod()]
+    [TestMethod]
     public void ToStringTest()
     {
         CsvRecord rec = Utility.CreateCsvRecord(3);
@@ -298,12 +287,10 @@ public class CsvMappingTests
     public void RegexTimeoutTest1() => CsvMapping.RegexTimeout = 42;
 
     [TestMethod]
-    //[ExpectedException(typeof(ArgumentOutOfRangeException))]
     public void RegexTimeoutTest2() => _ = Assert.ThrowsExactly<ArgumentOutOfRangeException>(
             () => CsvMapping.RegexTimeout = 0);
 
     [TestMethod]
-    //[ExpectedException(typeof(ArgumentOutOfRangeException))]
     public void RegexTimeoutTest3() => _ = Assert.ThrowsExactly<ArgumentOutOfRangeException>(
             () => CsvMapping.RegexTimeout = -17);
 
